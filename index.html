@@ -3,45 +3,73 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none';">
+    <meta name="referrer" content="no-referrer">
     <meta name="theme-color" content="#e9eeeb">
-    <meta name="description" content="Clean AI-generated text from any writing assistant. Remove hidden characters and formatting, then review common writing patterns. Free and private in your browser.">
+    <meta name="description" content="Clean AI-generated text locally in your browser. Strip hidden characters, citations, tracking URLs, and formatting, then review common writing patterns.">
     <meta name="author" content="Nobojit Halder">
+    <link rel="canonical" href="https://cleartext.nobojit.com/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="docs/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cleartext">
-    <meta property="og:title" content="AI Text Cleaner | Cleartext">
-    <meta property="og:description" content="Clean AI-generated text, remove hidden formatting, and review common writing patterns in your browser.">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="AI Text Cleaner | Cleartext">
-    <meta name="twitter:description" content="Clean AI-generated text, remove hidden formatting, and review common writing patterns in your browser.">
-    <title>AI Text Cleaner | Cleartext</title>
+    <meta property="og:url" content="https://cleartext.nobojit.com/">
+    <meta property="og:title" content="Cleartext — Clean AI text before you use it">
+    <meta property="og:description" content="Strip hidden characters, AI citations, tracking links, and formatting locally in your browser.">
+    <meta property="og:image" content="https://cleartext.nobojit.com/docs/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cleartext — Clean AI-generated text locally in your browser">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cleartext — Clean AI text before you use it">
+    <meta name="twitter:description" content="Strip hidden characters, AI citations, tracking links, and formatting locally in your browser.">
+    <meta name="twitter:image" content="https://cleartext.nobojit.com/docs/og-image.png">
+    <title>Cleartext — AI Text Cleaner</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Cleartext home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg class="brand-svg" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="16" class="brand-badge"/>
+          <rect x="15" y="17.5" width="20" height="5" rx="2.5" class="brand-line"/>
+          <rect x="15" y="29.5" width="34" height="5" rx="2.5" class="brand-line"/>
+          <rect x="15" y="41.5" width="24" height="5" rx="2.5" class="brand-line brand-line-soft"/>
+          <path d="M45 12L47 17.5L52.5 19.5L47 21.5L45 27L43 21.5L37.5 19.5L43 17.5Z" class="brand-spark"/>
+        </svg>
         <span>cleartext</span>
       </a>
-      <span class="privacy"><span class="privacy-dot" aria-hidden="true"></span> Private by design</span>
+      <div class="topbar-right">
+        <span class="privacy"><span class="privacy-dot" aria-hidden="true"></span> Local &amp; private · Nothing uploaded</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark/light theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <main id="top">
       <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">Clean AI text before you use it.</h1>
-        <p>Remove hidden formatting and review common writing patterns. Free, local, and private.</p>
+        <p>Strip hidden characters, citations, and formatting artifacts, or inspect phrasing locally.</p>
       </section>
 
       <section class="workspace" aria-label="Text cleaner">
         <div class="workspace-head">
           <div class="mode-tabs" role="tablist" aria-label="Workspace view">
-            <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="clean-panel" id="clean-tab" data-mode="clean">Clean</button>
-            <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="signals-panel" id="signals-tab" data-mode="signals">Find signals <span class="tab-count" id="tab-count">0</span></button>
+            <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="clean-panel" id="clean-tab" data-mode="clean">Clean</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="signals-panel" id="signals-tab" data-mode="signals">Find signals <span class="tab-count" id="tab-count">0</span></button>
           </div>
           <div class="utility-actions">
-            <button class="run-button" type="button" id="clean-button">Clean text</button>
-            <button class="text-button" type="button" id="sample-button">Try a sample</button>
+            <button class="text-button" type="button" id="sample-button">Try sample</button>
             <button class="text-button" type="button" id="clear-button">Clear</button>
+            <button class="run-button" type="button" id="clean-button" title="Clean text (Ctrl/Cmd + Enter)">Clean text</button>
           </div>
         </div>
 
@@ -49,14 +77,22 @@
           <section class="pane input-pane" aria-labelledby="input-label">
             <div class="pane-heading">
               <label id="input-label" for="source-text">Your text</label>
-              <span class="pane-meta" id="input-count">0 characters</span>
+              <div class="pane-tools">
+                <span class="pane-meta" id="input-count">0 words · 0 chars</span>
+                <button class="ghost-button" id="paste-button" type="button" title="Paste from clipboard">Paste</button>
+              </div>
             </div>
-            <textarea id="source-text" spellcheck="true" placeholder="Paste or write something here…" aria-describedby="privacy-note"></textarea>
+            <textarea id="source-text" spellcheck="true" placeholder="Paste or write something here…"></textarea>
           </section>
           <section class="pane output-pane" aria-labelledby="output-label">
             <div class="pane-heading">
               <label id="output-label" for="cleaned-text">Cleaned text</label>
-              <div class="output-tools"><span class="pane-meta" id="change-count">No changes</span><button class="undo-button" id="undo-button" type="button" aria-label="Restore original text" title="Restore original text" disabled>Undo</button><button class="copy-button" id="copy-button" type="button" disabled>Copy</button></div>
+              <div class="pane-tools">
+                <span class="pane-meta" id="change-count">No changes</span>
+                <button class="ghost-button" id="undo-button" type="button" aria-label="Restore original text" title="Restore original text" disabled>Undo</button>
+                <button class="ghost-button" id="download-button" type="button" aria-label="Download cleaned text" title="Download .txt" disabled>Save</button>
+                <button class="copy-button" id="copy-button" type="button" title="Copy cleaned text (Ctrl/Cmd + Shift + C)" disabled>Copy</button>
+              </div>
             </div>
             <textarea id="cleaned-text" readonly placeholder="Your cleaned text will appear here…" aria-live="polite"></textarea>
             <details class="change-review" id="change-review" hidden>
@@ -72,60 +108,70 @@
 
         <section class="signals-panel" id="signals-panel" role="tabpanel" aria-labelledby="signals-tab" hidden>
           <div class="signals-heading">
-            <div><h2>Patterns in your text</h2><p>Review stock wording, formal transitions, repeated sentence starts, and formatting artifacts.</p></div>
-            <div class="signal-total"><span id="signal-count">0</span><span>signals</span></div>
+            <div>
+              <h2>Patterns in your text</h2>
+              <p>Click any highlight or chip to inspect suggestions and apply inline fixes.</p>
+            </div>
+            <div class="signal-stats">
+              <span class="signal-density" id="signal-density">0 words · 0 sentences</span>
+              <div class="signal-total"><span id="signal-count">0</span><span>signals</span></div>
+            </div>
           </div>
-          <div class="signal-legend" aria-label="Highlight key">
-            <span><i class="legend-mark format-mark"></i>Formatting</span>
-            <span><i class="legend-mark phrase-mark"></i>Common phrasing</span>
-            <span><i class="legend-mark structure-mark"></i>Structure</span>
+          <div class="signal-toolbar">
+            <div class="signal-legend" aria-label="Highlight key">
+              <span><i class="legend-mark format-mark"></i>Formatting</span>
+              <span><i class="legend-mark phrase-mark"></i>Common phrasing</span>
+              <span><i class="legend-mark structure-mark"></i>Structure</span>
+            </div>
+            <div class="signal-actions">
+              <button class="ghost-button" id="signal-undo-edit" type="button" hidden>Undo edit</button>
+              <button class="ghost-button" id="fix-formatting-button" type="button" hidden>Fix formatting</button>
+              <button class="ghost-button" id="signal-filter-reset" type="button" hidden>Show all</button>
+            </div>
           </div>
           <p id="signal-context" class="signal-context"></p>
           <div id="marked-text" class="marked-text" aria-label="Your text with signals highlighted" aria-live="polite"><span class="empty-marked">Paste text in the Clean view to inspect it.</span></div>
+          <div id="signal-inspector" class="signal-inspector" hidden></div>
           <div id="signal-list" class="signal-list"></div>
-          <p class="caveat">These matches are editing prompts, not an authorship verdict. Common phrases can appear in human writing, and writing style varies by person, topic, and genre.</p>
+          <p class="caveat">Editing prompts only — common phrases also appear in human writing.</p>
         </section>
 
         <details class="options" open>
-          <summary><span>Cleaning options</span><span class="summary-hint">Choose what to change</span></summary>
+          <summary>
+            <span class="options-title">Cleaning options <span class="summary-hint" id="active-rules-hint">6 of 15 active</span></span>
+            <span class="option-presets" aria-label="Option presets">
+              <button class="preset-button" type="button" data-preset="standard">Standard</button>
+              <button class="preset-button" type="button" data-preset="aichat">AI / Chat</button>
+              <button class="preset-button" type="button" data-preset="strict">Strict</button>
+              <button class="preset-button" type="button" data-preset="none">None</button>
+            </span>
+          </summary>
           <div class="option-grid">
-            <label class="option"><input type="checkbox" data-rule="hidden" checked><span class="checkmark"></span><span><b>Hidden characters</b><small>Zero-width spaces and joiners</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="nbsp" checked><span class="checkmark"></span><span><b>Non-breaking spaces</b><small>Replace with regular spaces</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="dashes" checked><span class="checkmark"></span><span><b>Long dashes</b><small>Convert to a hyphen</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="quotes" checked><span class="checkmark"></span><span><b>Smart quotes</b><small>Convert to straight quotes</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="ellipsis" checked><span class="checkmark"></span><span><b>Ellipsis character</b><small>Convert to three periods</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="trailing" checked><span class="checkmark"></span><span><b>Trailing spaces</b><small>Trim ends of lines</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="markdown"><span class="checkmark"></span><span><b>Markdown marks</b><small>Remove headings and asterisks</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="unicode"><span class="checkmark"></span><span><b>Unicode variants</b><small>Normalize fullwidth and styled text</small></span></label>
-            <label class="option"><input type="checkbox" data-rule="lookalikes"><span class="checkmark"></span><span><b>Lookalike letters</b><small>Map Greek/Cyrillic to Latin</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="hidden" checked><span class="checkmark"></span><span><b>Hidden characters</b><small>Zero-width spaces, BOM, joiners</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="nbsp" checked><span class="checkmark"></span><span><b>Special spaces</b><small>Non-breaking &amp; thin spaces</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="dashes" checked><span class="checkmark"></span><span><b>Long dashes</b><small>Convert em/en dashes to hyphens</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="quotes" checked><span class="checkmark"></span><span><b>Smart quotes</b><small>Convert curly quotes to straight</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="ellipsis" checked><span class="checkmark"></span><span><b>Ellipsis character</b><small>Convert … to three periods</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="trailing" checked><span class="checkmark"></span><span><b>Trailing spaces</b><small>Trim whitespace at line ends</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="markdown"><span class="checkmark"></span><span><b>Markdown marks</b><small>Strip headings, bold, code ticks</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="bullets"><span class="checkmark"></span><span><b>Fancy bullets</b><small>Convert • ◦ ▪ bullets to -</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="citations"><span class="checkmark"></span><span><b>AI citations &amp; tags</b><small>Strip [1], 【†source】, cite tags</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="tracking"><span class="checkmark"></span><span><b>URL tracking params</b><small>Strip utm_*, fbclid, gclid, ref</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="boilerplate"><span class="checkmark"></span><span><b>Chat filler &amp; sign-offs</b><small>Strip assistant openers &amp; closers</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="unicode"><span class="checkmark"></span><span><b>Unicode variants</b><small>Normalize fullwidth &amp; styled text</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="lookalikes"><span class="checkmark"></span><span><b>Lookalike letters</b><small>Map Greek &amp; Cyrillic to Latin</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="spaces"><span class="checkmark"></span><span><b>Extra spaces</b><small>Collapse repeated inline spaces</small></span></label>
+            <label class="option"><input type="checkbox" data-rule="blanklines"><span class="checkmark"></span><span><b>Extra blank lines</b><small>Collapse 3+ line breaks to one</small></span></label>
           </div>
         </details>
       </section>
 
-      <p class="privacy-note" id="privacy-note"><span aria-hidden="true">⌁</span> Processing happens locally in your browser. Nothing is uploaded.</p>
-
-      <section class="search-content" aria-labelledby="about-title">
-        <h2 id="about-title">A free AI text cleaner for copied drafts</h2>
-        <p class="search-lede">Cleartext tidies text copied from AI writing assistants. Clean invisible Unicode, non-breaking spaces, long dashes, smart quotes, ellipsis characters, and leftover markdown before pasting text into a document, website, or code editor.</p>
-        <div class="search-features">
-          <article>
-            <h3>Clean formatting artifacts</h3>
-            <p>Choose which characters and formatting marks to normalize. Review the before and after changes, then copy the cleaned text.</p>
-          </article>
-          <article>
-            <h3>Review common writing patterns</h3>
-            <p>Find Signals highlights selected phrases, repeated sentence openings, and formatting cues. These are editing prompts, not proof of who wrote the text.</p>
-          </article>
-          <article>
-            <h3>Keep your text on your device</h3>
-            <p>Text processing runs in your browser. Cleartext does not upload pasted text or require an account.</p>
-          </article>
-        </div>
-      </section>
-
-      <footer><span>Cleartext <span class="release-tag">v1.0.0</span></span><a class="github-link" href="https://github.com/nobojithalder/Cleartext" target="_blank" rel="noopener noreferrer" aria-label="View Cleartext on GitHub">View on GitHub <span aria-hidden="true">↗</span></a><span class="author-credit">Made by <b>Nobojit Halder</b></span><span>A small tool for clearer text.</span></footer>
+      <footer>
+        <span>Cleartext <span class="release-tag">v1.2.0</span></span>
+        <a class="github-link" href="https://github.com/nobojithalder/Cleartext" target="_blank" rel="noopener noreferrer" aria-label="View Cleartext on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+        <span class="author-credit">Made by <b>Nobojit Halder</b></span>
+      </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
-

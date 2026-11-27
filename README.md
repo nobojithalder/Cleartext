@@ -1,38 +1,23 @@
 <div align="center">
-  <h1><img src="docs/cleartext-mark.svg" alt="" width="38" height="38" align="absmiddle"> Cleartext</h1>
-  <p><strong>Clean AI text before you use it.</strong><br>Remove hidden formatting and review common writing patterns.</p>
+  <h1><img src="docs/cleartext-mark.svg" alt="" width="34" height="34" align="absmiddle"> Cleartext</h1>
+  <p>Clean AI-generated text locally in your browser.</p>
   <p><a href="https://cleartext.nobojit.com/"><img src="docs/visit-cleartext.svg" alt="Visit the live Cleartext site"></a></p>
-  <img src="docs/cleartext-preview.png" alt="Cleartext text cleaner interface" width="100%">
-  <p><em>Free to use · Runs in your browser · Your text stays on your device</em></p>
+  <img src="docs/cleartext-preview.png" alt="Cleartext interface" width="100%">
 </div>
 
-## ✨ Made for your next draft
+## What it does
 
-| 🧹 Clean copied text | 🔎 Review writing patterns |
-| --- | --- |
-| Remove hidden characters, non-breaking spaces, long dashes, smart quotes, ellipses, and leftover Markdown. | Spot selected phrases, formatting artifacts, and repeated sentence openings as editing prompts. |
-| 📝 Review every change | 🔒 Keep it private |
-| See the before and after, undo the cleanup, then copy your text. | Processing happens in your browser. The app does not upload your text or require an account. |
+- **Strip hidden artifacts** — Removes zero-width characters, special spaces, trailing whitespace, and Greek/Cyrillic lookalikes.
+- **Clean AI & chat clutter** — Strips `[1]` / `【†source】` citations, `utm_*` / `ref=chatgpt.com` tracking params, assistant openers/sign-offs, fancy bullets, and Markdown marks with `Standard`, `AI / Chat`, and `Strict` presets.
+- **Inspect & fix inline** — Highlights formatting cues, stock phrasing, and repeated sentence openings with one-click inline rewrites and removals.
+- **Private & adaptive** — Runs 100% locally with zero network requests, a strict Content Security Policy, and automatic light/dark mode.
 
-> Signal matches are prompts for editing, not an authorship verdict. Common phrases can appear in human writing too.
+> Signal highlights are editing prompts, not authorship proof.
 
-## Run it locally
+## Run locally
 
-Open `index.html` in your browser. On Windows, double-click the file to open it in your default browser. No server, build step, or dependency installation is required.
-
-If your browser restricts the **Copy** button when the page is opened as a file, you can use a local server as a fallback:
+Open `index.html` directly, or serve the folder locally:
 
 ```sh
 python -m http.server 8000
 ```
-
-Then open <http://localhost:8000>.
-
-## Project files
-
-- `index.html` — page structure and metadata
-- `styles.css` — responsive layout and visual styles
-- `app.js` — text cleanup and signal matching
-- `docs/cleartext-preview.png` — interface screenshot
-- `docs/cleartext-mark.svg` — Cleartext mark used above
-- `docs/visit-cleartext.svg` — live site button
