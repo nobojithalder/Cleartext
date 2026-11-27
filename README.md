@@ -16,8 +16,4 @@
 
 ## Run locally
 
-Open `index.html` directly, or serve the folder locally:
-
-```sh
-python -m http.server 8000
-```
+Open `index.html` directly in any browser — no server, build step, or dependencies required.
